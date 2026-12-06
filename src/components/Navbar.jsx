@@ -2,6 +2,7 @@ import { useState } from 'react'
 import logo from '../assets/logo.jpg'
 
 const links = [
+  { href: '#guide', label: 'Teen Accounts' },
   { href: '#film', label: 'Film' },
   { href: '#about', label: 'About' },
   { href: '#resources', label: 'Resources' },
