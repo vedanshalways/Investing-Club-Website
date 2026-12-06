@@ -2,7 +2,7 @@ import './no-gallery.css'
 import Loader from './components/Loader.jsx'
 import Ticker from './components/Ticker.jsx'
 import Navbar from './components/Navbar.jsx'
-import TeenGuide from './components/TeenGuide.jsx'
+import TeenGuideModal from './components/TeenGuideModal.jsx'
 import Hero from './components/Hero.jsx'
 import StaticBand from './components/StaticBand.jsx'
 import Film from './components/Film.jsx'
@@ -18,7 +18,6 @@ function App() {
       <Loader />
       <Ticker />
       <Navbar />
-      <TeenGuide />
       <Hero />
       <StaticBand />
       <Film />
@@ -27,6 +26,7 @@ function App() {
       <Members />
       <Join />
       <Footer />
+      <TeenGuideModal />
     </>
   )
 }

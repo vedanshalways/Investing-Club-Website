@@ -7,6 +7,12 @@ export const GUIDE_VIDEO = {
   title: 'Opening Teen Investment Accounts, Eastside Catholic Investing Club',
 }
 
+export const GUIDE_SLIDES = {
+  pdf: '/teen-accounts-guide.pdf',
+  pptx: '/teen-accounts-guide.pptx',
+}
+
+// Slide text, used to build the downloadable files above.
 export const guideSlides = [
   {
     kind: 'title',

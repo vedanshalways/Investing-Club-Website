@@ -2,7 +2,6 @@ import { useState } from 'react'
 import logo from '../assets/logo.jpg'
 
 const links = [
-  { href: '#guide', label: 'Teen Accounts' },
   { href: '#film', label: 'Film' },
   { href: '#about', label: 'About' },
   { href: '#resources', label: 'Resources' },
@@ -31,6 +30,16 @@ function Navbar() {
         </button>
 
         <div className={`links ${open ? 'is-open' : ''}`}>
+          <a
+            href="#teen-guide"
+            onClick={(e) => {
+              e.preventDefault()
+              setOpen(false)
+              window.dispatchEvent(new Event('open-teen-guide'))
+            }}
+          >
+            Teen Accounts
+          </a>
           {links.map((link) => (
             <a href={link.href} key={link.href} onClick={() => setOpen(false)}>
               {link.label}
