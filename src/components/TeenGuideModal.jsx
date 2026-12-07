@@ -1,22 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { GUIDE_VIDEO, GUIDE_SLIDES } from '../data/teenGuide.js'
 
-const SEEN_KEY = 'teenGuideSeen'
-
 function TeenGuideModal() {
   const [open, setOpen] = useState(false)
   const [playing, setPlaying] = useState(false)
   const closeRef = useRef(null)
 
-  // Show once per visit, after the loading screen clears.
+  // Show on every page load, right after the loading screen clears.
   useEffect(() => {
-    let seen = false
-    try { seen = sessionStorage.getItem(SEEN_KEY) === '1' } catch { /* private mode */ }
-    const t = seen ? null : setTimeout(() => setOpen(true), 1900)
+    const t = setTimeout(() => setOpen(true), 1700)
     const reopen = () => setOpen(true)
     window.addEventListener('open-teen-guide', reopen)
     return () => {
-      if (t) clearTimeout(t)
+      clearTimeout(t)
       window.removeEventListener('open-teen-guide', reopen)
     }
   }, [])
@@ -37,7 +33,6 @@ function TeenGuideModal() {
   function close() {
     setOpen(false)
     setPlaying(false)
-    try { sessionStorage.setItem(SEEN_KEY, '1') } catch { /* private mode */ }
   }
 
   if (!open) return null
