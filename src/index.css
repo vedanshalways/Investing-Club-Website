@@ -553,6 +553,7 @@ nav .nav-date {
 }
 .hero-ctas {
   display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   margin-top: 28px;
 }
@@ -1363,13 +1364,28 @@ footer {
 }
 .tg-download:hover { background: var(--orange); }
 .tg-alt {
-  font-size: 12px;
+  display: inline-block;
+  padding: 11px 18px;
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 600;
+}
+.tg-alt:hover { border-color: var(--orange); color: var(--orange); }
+.tg-watch {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--navy);
 }
+.tg-watch:hover { color: var(--orange); }
 @media (max-width: 620px) {
   .tg-backdrop { padding: 10px; align-items: center; }
   .tg-modal { padding: 22px 14px 18px; max-height: calc(100dvh - 20px); }
-  .tg-download { width: 100%; text-align: center; }
+  .tg-modal h2 { margin-bottom: 14px; }
+  .tg-actions { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 14px; }
+  .tg-download, .tg-alt { width: 100%; text-align: center; }
+  .hero-ctas .btn { justify-content: center; }
 }

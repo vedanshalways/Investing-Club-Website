@@ -3,7 +3,6 @@ import { GUIDE_VIDEO, GUIDE_SLIDES } from '../data/teenGuide.js'
 
 function TeenGuideModal() {
   const [open, setOpen] = useState(false)
-  const [playing, setPlaying] = useState(false)
   const closeRef = useRef(null)
 
   // Show on every page load, right after the loading screen clears.
@@ -32,7 +31,6 @@ function TeenGuideModal() {
 
   function close() {
     setOpen(false)
-    setPlaying(false)
   }
 
   if (!open) return null
@@ -55,28 +53,25 @@ function TeenGuideModal() {
           Opening teen <em>investment</em> accounts
         </h2>
 
+        {/* The player loads as soon as the pop-up opens, so one press on its play button starts the video. */}
         <div className="tg-video">
-          {playing ? (
-            <iframe
-              src={GUIDE_VIDEO.embed}
-              title={GUIDE_VIDEO.title}
-              allow="autoplay; fullscreen"
-              allowFullScreen
-            />
-          ) : (
-            <button type="button" className="tg-play" onClick={() => setPlaying(true)}>
-              <span className="tg-play-icon" aria-hidden="true">&#9654;</span>
-              <span className="mono">Play the video</span>
-            </button>
-          )}
+          <iframe
+            src={GUIDE_VIDEO.embed}
+            title={GUIDE_VIDEO.title}
+            allow="autoplay; fullscreen"
+            allowFullScreen
+          />
         </div>
+        <a className="tg-watch mono" href={GUIDE_VIDEO.watch} target="_blank" rel="noopener noreferrer">
+          Trouble playing? Watch it full screen &#8599;
+        </a>
 
         <div className="tg-actions">
           <a className="tg-download" href={GUIDE_SLIDES.pdf} download>
             Download the slides (PDF)
           </a>
-          <a className="tg-alt mono" href={GUIDE_SLIDES.pptx} download>
-            PowerPoint version
+          <a className="tg-alt" href={GUIDE_SLIDES.pptx} download>
+            Download PowerPoint
           </a>
         </div>
       </div>

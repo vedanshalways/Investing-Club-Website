@@ -4,6 +4,7 @@
 export const GUIDE_VIDEO = {
   // Plays from Google Drive, so the site itself serves no video file.
   embed: 'https://drive.google.com/file/d/1Uqk5515RXCcfHFUKy9-MnK9H_xdDquiT/preview',
+  watch: 'https://drive.google.com/file/d/1Uqk5515RXCcfHFUKy9-MnK9H_xdDquiT/view',
   title: 'Opening Teen Investment Accounts, Eastside Catholic Investing Club',
 }
 
@@ -44,7 +45,7 @@ export const guideSlides = [
   {
     kind: 'list',
     eyebrow: 'Know the trade-offs',
-    title: 'All investment accounts have at least one of these limitations',
+    title: 'All investment accounts have at least one of these limitations:',
     items: [
       'Annual limits on dollars contributed to the account',
       'Taxes due upon withdrawal of funds',
@@ -73,10 +74,10 @@ export const guideSlides = [
       ['Age to open', 'Any age'],
       ['Ownership', 'Child owns, but custodian usually controls trades and withdrawals until child turns 21'],
       ['Contribution limits', 'None'],
-      ['Allowed investments', 'Stocks, mutual funds, bonds, ETFs'],
+      ['Allowed investments', 'Stocks, mutual funds, bonds, ETF’s'],
       ['Tax situation', 'Taxable upon fund withdrawals, and “kiddie tax” applies (pro-tip: don’t use this account to invest in dividend-heavy stocks!)'],
       ['Use of funds', 'Any purpose once child has control'],
-      ['Goals to use it for', 'Car, house down payment, World Cup trip'],
+      ['Goals to use it for', 'Car, house downpayment, World Cup trip'],
     ],
   },
   {
@@ -85,12 +86,12 @@ export const guideSlides = [
     title: 'Teen brokerage accounts',
     rows: [
       ['Age to open', '13 on up'],
-      ['Ownership', 'Teen either owns or joint-owns with parent, and teen can do trades with parent oversight. Teen gets full control at 18 (vs. custodial account, where control transfers at 21)'],
+      ['Ownership', 'Teen either owns or joint-owns w/ parent, and teen can do trades w/ parent oversight. Teen gets full control at 18 (vs. custodian acct, where control transfers at 21)'],
       ['Contribution limits', 'None'],
       ['Allowed investments', 'Most U.S. stocks, many ETFs and mutual funds'],
       ['Tax situation', 'Taxable upon fund withdrawals, and “kiddie tax” applies (pro-tip: don’t use this account to invest in dividend-heavy stocks!)'],
       ['Use of funds', 'Any purpose once child has control'],
-      ['Goals to use it for', 'Car, house down payment, World Cup trip'],
+      ['Goals to use it for', 'Car, house downpayment, World Cup trip'],
     ],
   },
   {
@@ -101,21 +102,21 @@ export const guideSlides = [
       ['Age to open', 'Any age under 18'],
       ['Ownership', 'Custodian controls until child is 18'],
       ['Contribution limits', 'Up to $5K/yr. Seed funds provided by U.S. Treasury Dept ($1K for children born 2025-2028), Michael Dell ($250 for those born 2016-2024) and Elon Musk (1 share of SpaceX for every U.S. child). Other major philanthropic seed donations continue to be announced'],
-      ['Allowed investments', 'Until age 17, only low-cost index mutual funds that track performance of a huge number of U.S. companies (e.g. an S&P 500 index fund)'],
-      ['Tax situation', 'Taxable upon fund withdrawals. Account is structured to help with 1st time home purchase and retirement after 59½. Penalty for most early withdrawals'],
+      ['Allowed investments', 'Until age 17, only low-cost index mutual funds that track performance of huge number of U.S. companies (e.g. an S&P500 index fund)'],
+      ['Tax situation', 'Taxable upon fund withdrawals. Account is structured to help with 1st time home purchase and retirement after 59 ½. Penalty for most early withdrawals'],
       ['Use of funds', '1st home purchase and retirement'],
     ],
   },
   {
     kind: 'account',
     num: '04',
-    title: 'Custodial Roth IRA accounts',
+    title: 'Custodian Roth IRA accounts',
     rows: [
       ['Age to open', 'Any age, as long as you have a paying job'],
       ['Ownership', 'Custodian controls until child is 21 (18 in California)'],
       ['Contribution limits', 'Lesser of child’s earned income or $7,500 (2026 limit). So, get a job, kids!!!!'],
       ['Allowed investments', 'Pretty much all stocks, bonds, mutual funds, ETFs, crypto'],
-      ['Tax situation', 'Good news: no taxes on withdrawals! Bad news: gotta wait until you’re 59½ to avoid income taxes and a 10% tax penalty. Exceptions to 10% tax penalty: withdrawals for 1st home purchase, disability, adoption expenses'],
+      ['Tax situation', 'Good news: no taxes on withdrawals! Bad news: gotta wait until you’re 59 ½ to avoid income taxes and a 10% tax penalty. Exceptions to 10% tax penalty: withdrawals for 1st home purchase, disability, adoption expenses'],
       ['Use of funds', 'Primarily for retirement'],
     ],
   },

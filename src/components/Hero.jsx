@@ -52,6 +52,16 @@ function Hero() {
             <a href="#about" className="btn btn-ghost">
               How It Works
             </a>
+            <a
+              href="#teen-guide"
+              className="btn btn-orange"
+              onClick={(e) => {
+                e.preventDefault()
+                window.dispatchEvent(new Event('open-teen-guide'))
+              }}
+            >
+              View teen account videos
+            </a>
           </div>
           <div className="hero-stats hero-anim" style={delay('stats')}>
             {stats.map((stat) => (
