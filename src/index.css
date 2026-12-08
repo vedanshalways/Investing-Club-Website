@@ -1376,7 +1376,13 @@ footer {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+.tg-poster:hover .tg-play-icon,
 .tg-poster:active .tg-play-icon { background: var(--orange-2); }
+@media (min-width: 621px) {
+  .tg-poster { gap: 14px; }
+  .tg-poster-title { font-size: 34px; }
+  .tg-poster .tg-play-icon { width: 64px; height: 64px; font-size: 22px; }
+}
 .tg-actions {
   display: flex;
   flex-wrap: wrap;
