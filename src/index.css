@@ -1347,6 +1347,36 @@ footer {
   padding-left: 4px;
 }
 .tg-play:hover .tg-play-icon { background: var(--orange-2); }
+.tg-poster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--bone);
+  background: radial-gradient(120% 90% at 50% 0%, var(--navy-3) 0%, var(--navy) 70%);
+}
+.tg-poster-kicker {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange-2);
+}
+.tg-poster-title {
+  font-size: 22px;
+  line-height: 1.1;
+  max-width: 16ch;
+}
+.tg-poster .tg-play-icon { width: 52px; height: 52px; font-size: 18px; }
+.tg-poster-cta {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.tg-poster:active .tg-play-icon { background: var(--orange-2); }
 .tg-actions {
   display: flex;
   flex-wrap: wrap;

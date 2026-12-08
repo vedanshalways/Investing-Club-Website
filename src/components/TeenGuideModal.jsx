@@ -1,9 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import { GUIDE_VIDEO, GUIDE_SLIDES } from '../data/teenGuide.js'
 
+const PHONE_QUERY = '(max-width: 620px)'
+
+// Phones get a clean poster that opens Drive's own player full screen,
+// because Drive's embedded player shows a black control bar at phone width.
+function useIsPhone() {
+  const [isPhone, setIsPhone] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches,
+  )
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_QUERY)
+    const onChange = () => setIsPhone(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return isPhone
+}
+
 function TeenGuideModal() {
   const [open, setOpen] = useState(false)
   const closeRef = useRef(null)
+  const isPhone = useIsPhone()
 
   // Show on every page load, right after the loading screen clears.
   useEffect(() => {
@@ -53,18 +71,35 @@ function TeenGuideModal() {
           Opening teen <em>investment</em> accounts
         </h2>
 
-        {/* The player loads as soon as the pop-up opens, so one press on its play button starts the video. */}
-        <div className="tg-video">
-          <iframe
-            src={GUIDE_VIDEO.embed}
-            title={GUIDE_VIDEO.title}
-            allow="autoplay; fullscreen"
-            allowFullScreen
-          />
-        </div>
-        <a className="tg-watch mono" href={GUIDE_VIDEO.watch} target="_blank" rel="noopener noreferrer">
-          Trouble playing? Watch it full screen &#8599;
-        </a>
+        {isPhone ? (
+          <a
+            className="tg-video tg-poster"
+            href={GUIDE_VIDEO.watch}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Watch the video: ${GUIDE_VIDEO.title}`}
+          >
+            <span className="tg-poster-kicker mono">Eastside Catholic Investing Club</span>
+            <span className="tg-poster-title serif">Opening teen investment accounts</span>
+            <span className="tg-play-icon" aria-hidden="true">&#9654;</span>
+            <span className="tg-poster-cta mono">Tap to watch</span>
+          </a>
+        ) : (
+          <>
+            {/* The player loads as soon as the pop-up opens, so one press on its play button starts the video. */}
+            <div className="tg-video">
+              <iframe
+                src={GUIDE_VIDEO.embed}
+                title={GUIDE_VIDEO.title}
+                allow="autoplay; fullscreen"
+                allowFullScreen
+              />
+            </div>
+            <a className="tg-watch mono" href={GUIDE_VIDEO.watch} target="_blank" rel="noopener noreferrer">
+              Trouble playing? Watch it full screen &#8599;
+            </a>
+          </>
+        )}
 
         <div className="tg-actions">
           <a className="tg-download" href={GUIDE_SLIDES.pdf} download>
